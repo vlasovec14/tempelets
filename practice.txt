@@ -1,69 +1,1365 @@
-ВАРИАНТ 11 — ДЕТЕКТИВНОЕ АГЕНТСТВО
-Источник «Предметные области.pdf», стр. 1. В прежней шпаргалке — стр. 15.
-
-ЗАДАНИЕ
-Хранить сведения о клиентах агентства и оказанных услугах. Вести учёт
-начисленных и полученных средств. В админке вносятся клиенты, услуги,
-даты и оплаты. На главной странице сотрудник видит список оказанных
-услуг, общую стоимость, сумму оплат и разницу.
+РКИС — ГОТОВЫЕ БЛОКИ ДЛЯ КОПИРОВАНИЯ
 
 01. КОМАНДЫ ЗАПУСКА
 
-Скопируй весь Python между отметками «НАЧАЛО КОДА» и «КОНЕЦ КОДА» в один
-файл build_project.py. Отметки не копируй. Сохрани файл как UTF-8.
-Открой терминал в папке с этим файлом и выполни команды сверху вниз.
+Ниже 12 предметных вариантов. Твой вариант — №11 «Детективное агентство».
+Каждое задание — самостоятельный блок Python. Скопируй только нужное.
+Скопируй всё между двумя отметками «НАЧАЛО КОДА» и «КОНЕЦ КОДА» в файл
+build_project.py. Сами отметки не копируй. Сохрани файл в кодировке UTF-8.
+Открой терминал в папке с build_project.py. Запусти его по инструкции ниже.
 
-Windows / PowerShell
+Windows • PowerShell
     py -m venv "$env:USERPROFILE\rkis-env"
     $py = "$env:USERPROFILE\rkis-env\Scripts\python.exe"
     & $py -m pip install "Django>=5.2,<5.3"
     & $py build_project.py
-    cd detective_agency
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
 
-Linux / локальная тренировка
+Linux • локальная тренировка
     python3 -m venv "$HOME/rkis-env"
     source "$HOME/rkis-env/bin/activate"
     python -m pip install "Django>=5.2,<5.3"
     python build_project.py
-    cd detective_agency
+
+Скрипт создаёт новую папку проекта рядом с build_project.py, проверяет
+файлы и создаёт таблицы SQLite. Открой эту папку в PyCharm как проект.
+В конце каждого раздела есть точная команда cd, команда для создания
+администратора и команда запуска. Само окружение находится вне проекта.
+
+Если файл сохранился как build_project.py.txt, в Блокноте выбери
+«Сохранить как» → тип «Все файлы» → имя build_project.py.
+
+ЭКЗАМЕНАЦИОННЫЙ LINUX-СЕРВЕР
+1. В Moodle открой «сервер», войди в панель, выбери модуль и Django.
+2. Дождись готовности контейнера. Используй команды из своей панели: третья
+   монтирует папку для редактора, первая подключает терминал к контейнеру.
+3. Проверь, что терминал открыт в папке проекта: pwd, затем ls -la.
+   В папке с manage.py запусти python3 -m django --version и
+   python3 manage.py check. Если панель даёт другой Python, используй его.
+4. Если проект уже выдан, сохрани его настройки запуска. Применяй миграции
+   и запускай сайт на адресе и порте из инструкции панели.
+   Пример только для контейнера, в котором панель просит порт 8000:
+       python3 manage.py runserver 0.0.0.0:8000
+   Для просмотра из браузера используй ссылку сайта из панели.
+5. Если снаружи 503, проверь вывод команды запуска и порт внутри контейнера:
+       curl -I http://127.0.0.1:8000/
+   Если сервер отвечает внутри, сравни порт с указанным в панели. Если внутри
+   тоже ошибка, смотри первую ошибку в терминале запуска. Если импорт Django
+   красный только в PyCharm, выбери тот интерпретатор, которым запускаешь проект.
+
+Скрипты ниже рассчитаны на создание нового проекта. Если на экзамене
+уже выдан проект с manage.py, сначала создай учебный пример в соседней
+папке, затем переноси нужные файлы в выданный проект с учётом его настроек.
+
+ОГЛАВЛЕНИЕ
+В Блокноте отключи перенос по словам и нажми Ctrl+G, чтобы перейти по номеру
+строки. На GitHub можно открыть нужную строку, нажав на её номер.
+Строка   69 | ВАРИАНТ 01 — Органайзер | исходник стр. 1, шпаргалка стр. 12
+Строка  196 | ВАРИАНТ 02 — Лаборатория | исходник стр. 1, шпаргалка стр. 12
+Строка  308 | ВАРИАНТ 03 — Химчистка | исходник стр. 1, шпаргалка стр. 12
+Строка  427 | ВАРИАНТ 04 — Учёт нарушений ПДД | исходник стр. 1, шпаргалка стр. 13
+Строка  552 | ВАРИАНТ 05 — Картотека автомагазина | исходник стр. 1, шпаргалка стр. 13
+Строка  689 | ВАРИАНТ 06 — Учёт медицинских записей | исходник стр. 1, шпаргалка стр. 13
+Строка  820 | ВАРИАНТ 07 — Автокасса | исходник стр. 1, шпаргалка стр. 14
+Строка  951 | ВАРИАНТ 08 — Книжный магазин | исходник стр. 1, шпаргалка стр. 14
+Строка 1098 | ВАРИАНТ 09 — Автостоянка | исходник стр. 1, шпаргалка стр. 14
+Строка 1216 | ВАРИАНТ 10 — Гостиница | исходник стр. 1, шпаргалка стр. 15
+Строка 1360 | ВАРИАНТ 11 — Детективное агентство | твой вариант | исходник стр. 1, шпаргалка стр. 15
+Строка 1565 | ВАРИАНТ 12 — Музей | исходник стр. 1, шпаргалка стр. 15
+
+ВАРИАНТ 01 — Органайзер
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 12.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_01"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Contact(models.Model):
+    name = models.CharField(max_length=180)
+    phone = models.CharField(max_length=180)
+    address = models.TextField()
+    organization = models.CharField(max_length=180, blank=True)
+
+    def __str__(self):
+        return self.name
+
+
+class Meeting(models.Model):
+    title = models.CharField(max_length=180)
+    starts_at = models.DateTimeField()
+    contact = models.ForeignKey(Contact, on_delete=models.SET_NULL, blank=True, null=True)
+    notes = models.TextField(blank=True)
+
+    def __str__(self):
+        return self.title
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.db.models import Q
+from django.utils import timezone
+from .models import Contact, Meeting
+
+def find_contacts(query):
+    query = query.strip()
+    if not query:
+        return Contact.objects.none()
+    return Contact.objects.filter(
+        Q(name__icontains=query) | Q(organization__icontains=query)
+        | Q(phone__contains=query) | Q(address__icontains=query)
+    )
+
+def schedule(day):
+    return Meeting.objects.filter(starts_at__date=day).order_by("starts_at")
+
+# find_contacts("3822"), schedule(timezone.localdate())
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_01
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_01
     python manage.py createsuperuser
     python manage.py runserver
 
-Скрипт создаёт новую папку detective_agency рядом с build_project.py и
-сам применяет миграции. Для createsuperuser введи логин, почту и пароль.
-При вводе пароля в терминале символы не видны. В PyCharm открой папку
-detective_agency, в ней уже лежит manage.py.
+Админка: http://127.0.0.1:8000/admin/
 
-На сервере техникума сначала подключись командой своей панели. Проверь
-pwd и ls -la. Если Django уже установлен, возьми тот Python, который
-использует выданное окружение, например python3. Для запуска используй
-порт из панели. Пример для порта 8000:
-    python3 manage.py runserver 0.0.0.0:8000
-Сайт открывай по ссылке из панели. При 503 проверь вывод runserver
-и совпадение порта. Если уже выдан готовый проект с manage.py, скрипт
-создаст новый проект отдельно, поэтому проверь, какую папку запускает панель.
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
 
-02. КАК ПРОВЕРИТЬ И ПОКАЗАТЬ ПРЕПОДАВАТЕЛЮ
+ПРОВЕРКА
+Создай контакт и две встречи на сегодня. По части телефона найдётся контакт,
+а schedule покажет встречи в порядке времени.
 
-1. Открой http://127.0.0.1:8000/admin/ и войди администратором.
-2. В разделе «Клиенты» добавь вымышленного клиента и его контакты.
-3. В разделе «Услуги» выбери этого клиента. Введи название услуги,
-   дату оказания, стоимость 1000 и оплату 600. Нажми «Сохранить».
-4. Открой http://127.0.0.1:8000/. В отчёте будет оказанная услуга.
-   Ожидаемые суммы: начислено 1000 ₽, оплачено 600 ₽, остаток 400 ₽.
-5. Если дату оказания оставить пустой, услуга останется в админке
-   и появится в отчёте после указания даты.
+Пример для консоли (замени ID на свои, если они отличаются)
+    from django.utils import timezone
+    list(find_contacts("3822"))
+    list(schedule(timezone.localdate()))
 
-Что сказать на защите
-Client — модель клиента. Work — модель услуги. ForeignKey связывает
-каждую услугу с одним клиентом. Дата оказания определяет, попадает ли
-услуга в отчёт. Представление report получает оказанные услуги,
-считает суммы через Sum и передаёт их в HTML-шаблон. Админка даёт формы
-ввода, SQLite хранит записи. Отчёт открывается сотрудникам.
 
-03. КОД ДЛЯ КОПИРОВАНИЯ
+ВАРИАНТ 02 — Лаборатория
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 12.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_02"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Employee(models.Model):
+    name = models.CharField(max_length=180)
+    sex = models.CharField(max_length=180)
+    age = models.PositiveIntegerField()
+    marital_status = models.CharField(max_length=180)
+    has_children = models.BooleanField(default=False)
+    position = models.CharField(max_length=180)
+    degree = models.CharField(max_length=180, blank=True)
+
+    def __str__(self):
+        return self.name
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from .models import Employee
+
+def personnel(position="", parents_only=False):
+    result = Employee.objects.all()
+    if position:
+        result = result.filter(position__icontains=position)
+    if parents_only:
+        result = result.filter(has_children=True)
+    return result.order_by("name")
+
+# personnel("инженер", parents_only=True)
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_02
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_02
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Создай двух сотрудников с разным семейным положением. Проверь выборку
+сотрудников с детьми; для кадровиков открой записи сотрудников в админке.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    list(personnel("инженер", parents_only=True))
+
+
+ВАРИАНТ 03 — Химчистка
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 12.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_03"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class CleaningRequest(models.Model):
+    owner_name = models.CharField(max_length=180)
+    item_description = models.TextField()
+    service_type = models.CharField(max_length=180)
+    received_on = models.DateField()
+    price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    completed = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.owner_name
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from .models import CleaningRequest
+
+def finish(request_id):
+    order = CleaningRequest.objects.get(pk=request_id)
+    order.completed = True
+    order.save(update_fields=["completed"])
+
+def receipt(request_id):
+    order = CleaningRequest.objects.get(pk=request_id, completed=True)
+    return (
+        f"Квитанция №{order.pk}\nВладелец: {order.owner_name}\n"
+        f"Изделие: {order.item_description}\nУслуга: {order.service_type}\n"
+        f"Дата приёма: {order.received_on:%d.%m.%Y}\nК оплате: {order.price:.2f} руб."
+    )
+
+# finish(1)
+# print(receipt(1))
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_03
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_03
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Заведи заявку, отметь выполнение и выведи квитанцию. Для печати сохрани
+через Path("receipt.txt").write_text(receipt(1), encoding="utf-8") после
+from pathlib import Path. Открой файл и нажми Ctrl+P.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    finish(1)
+    print(receipt(1))
+
+
+ВАРИАНТ 04 — Учёт нарушений ПДД
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 13.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_04"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Owner(models.Model):
+    name = models.CharField(max_length=180)
+
+    def __str__(self):
+        return self.name
+
+
+class Car(models.Model):
+    plate = models.CharField(max_length=180, unique=True)
+    owner = models.ForeignKey(Owner, on_delete=models.PROTECT)
+
+    def __str__(self):
+        return self.plate
+
+
+class Violation(models.Model):
+    car = models.ForeignKey(Car, on_delete=models.CASCADE)
+    violated_at = models.DateTimeField()
+    kind = models.CharField(max_length=180)
+    fine = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    paid = models.BooleanField(default=False)
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.db import transaction
+from .models import Car, Violation
+
+@transaction.atomic
+def pay(violation_id):
+    car_id = Violation.objects.values_list("car_id", flat=True).get(pk=violation_id)
+    car = Car.objects.select_for_update().get(pk=car_id)
+    car.violation_set.filter(pk=violation_id).update(paid=True)
+    if not car.violation_set.filter(paid=False).exists():
+        car.delete()
+
+# pay(1)
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_04
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_04
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Создай владельца, машину и два нарушения. После оплаты первого машина
+остаётся; после второго машина и её нарушения удаляются, владелец остаётся.
+Оплату проводи через pay, чтобы сработало правило удаления.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    pay(1)
+    pay(2)
+
+
+ВАРИАНТ 05 — Картотека автомагазина
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 13.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_05"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Vehicle(models.Model):
+    brand = models.CharField(max_length=180)
+    model_name = models.CharField(max_length=180)
+    engine_liters = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    produced_on = models.DateField()
+    available = models.BooleanField(default=True)
+
+
+class CarRequest(models.Model):
+    client = models.CharField(max_length=180)
+    email = models.EmailField()
+    brand = models.CharField(max_length=180)
+    min_engine = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    notified = models.BooleanField(default=False)
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.core.mail import send_mail
+from .models import CarRequest, Vehicle
+
+def find_cars(brand, min_engine):
+    return Vehicle.objects.filter(
+        available=True, brand__iexact=brand, engine_liters__gte=min_engine
+    ).order_by("engine_liters")
+
+def request_car(client, email, brand, min_engine):
+    matches = list(find_cars(brand, min_engine))
+    if matches:
+        return matches
+    return CarRequest.objects.create(
+        client=client, email=email, brand=brand, min_engine=min_engine
+    )
+
+def notify_requests():
+    for order in CarRequest.objects.filter(notified=False):
+        if find_cars(order.brand, order.min_engine).exists():
+            sent = send_mail(
+                "Автомобиль в наличии", f"Появился автомобиль марки {order.brand}.",
+                None, [order.email],
+            )
+            if sent:
+                order.notified = True
+                order.save(update_fields=["notified"])
+
+# request_car("Иван", "ivan@example.com", "Lada", "1.60")
+# notify_requests()
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_05
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_05
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Сделай заявку без совпадений, добавь автомобиль в админке, вызови
+notify_requests(). Учебное письмо появится в терминале; повторный вызов
+его не напечатает. Для реальной отправки нужен настроенный почтовый сервер.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    request_car("Иван", "ivan@example.com", "Lada", "1.60")
+    # После добавления автомобиля в админке:
+    notify_requests()
+
+
+ВАРИАНТ 06 — Учёт медицинских записей
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 13.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_06"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Patient(models.Model):
+    name = models.CharField(max_length=180)
+    birth_date = models.DateField()
+    sex = models.CharField(max_length=180)
+    chronic_conditions = models.TextField(blank=True)
+
+    def __str__(self):
+        return self.name
+
+
+class Doctor(models.Model):
+    name = models.CharField(max_length=180)
+    specialty = models.CharField(max_length=180)
+    contacts = models.CharField(max_length=180)
+
+    def __str__(self):
+        return self.name
+
+
+class Visit(models.Model):
+    patient = models.ForeignKey(Patient, on_delete=models.PROTECT)
+    doctor = models.ForeignKey(Doctor, on_delete=models.PROTECT)
+    starts_at = models.DateTimeField()
+    diagnosis = models.TextField()
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.utils import timezone
+from .models import Visit
+
+def age(patient):
+    today = timezone.localdate()
+    birth = patient.birth_date
+    return today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
+
+def add_visit(patient_id, doctor_id, starts_at, diagnosis):
+    return Visit.objects.create(
+        patient_id=patient_id, doctor_id=doctor_id,
+        starts_at=starts_at, diagnosis=diagnosis,
+    )
+
+# add_visit(1, 1, timezone.now(), "Учебный диагноз")
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_06
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_06
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Создай вымышленных пациента и врача, добавь визит. Дата и время хранятся
+в starts_at, возраст вычисляется из даты рождения. Данные видит сотрудник
+с доступом к админке.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    from django.utils import timezone
+    add_visit(1, 1, timezone.now(), "Учебный диагноз")
+
+
+ВАРИАНТ 07 — Автокасса
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 14.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_07"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Trip(models.Model):
+    number = models.CharField(max_length=180)
+    route = models.CharField(max_length=180)
+    driver = models.CharField(max_length=180)
+    bus_type = models.CharField(max_length=180)
+    departure = models.DateTimeField()
+    price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    seats_left = models.PositiveIntegerField()
+
+    def __str__(self):
+        return self.number
+
+
+class TicketRequest(models.Model):
+    trip = models.ForeignKey(Trip, on_delete=models.PROTECT)
+    passenger = models.CharField(max_length=180)
+    quantity = models.PositiveIntegerField()
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.db import transaction
+from django.db.models import F
+from .models import TicketRequest, Trip
+
+def find_trips(route, day, quantity):
+    return Trip.objects.filter(
+        route__icontains=route, departure__date=day, seats_left__gte=quantity
+    ).order_by("departure")
+
+@transaction.atomic
+def book(trip_id, passenger, quantity):
+    if quantity < 1:
+        raise ValueError("Нужен хотя бы один билет")
+    updated = Trip.objects.filter(pk=trip_id, seats_left__gte=quantity).update(
+        seats_left=F("seats_left") - quantity
+    )
+    if not updated:
+        raise ValueError("Недостаточно мест или рейс не найден")
+    return TicketRequest.objects.create(trip_id=trip_id, passenger=passenger, quantity=quantity)
+
+# book(1, "Иван", 2)
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_07
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_07
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Добавь рейс с двумя свободными местами. Найди его по маршруту и дате.
+Оформи два билета через book; свободных мест станет ноль, следующая
+попытка купить билет даст ошибку.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    from django.utils import timezone
+    list(find_trips("Томск", timezone.localdate(), 2))
+    book(1, "Иван", 2)
+
+
+ВАРИАНТ 08 — Книжный магазин
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 14.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_08"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Book(models.Model):
+    author = models.CharField(max_length=180)
+    title = models.CharField(max_length=180)
+    publisher = models.CharField(max_length=180)
+    year = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    stock = models.PositiveIntegerField()
+
+    def __str__(self):
+        return self.title
+
+
+class BookRequest(models.Model):
+    customer = models.CharField(max_length=180)
+    email = models.EmailField()
+    title = models.CharField(max_length=180)
+    author = models.CharField(max_length=180)
+    notified = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title
+
+
+class Purchase(models.Model):
+    customer = models.CharField(max_length=180)
+    book = models.ForeignKey(Book, on_delete=models.PROTECT)
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.core.mail import send_mail
+from django.db import transaction
+from django.db.models import F
+from .models import Book, BookRequest, Purchase
+
+@transaction.atomic
+def request_book(customer, email, title, author):
+    book = Book.objects.filter(
+        title__iexact=title, author__iexact=author, stock__gt=0
+    ).order_by("pk").first()
+    if book and Book.objects.filter(pk=book.pk, stock__gt=0).update(stock=F("stock") - 1):
+        return Purchase.objects.create(customer=customer, book=book)
+    return BookRequest.objects.create(customer=customer, email=email, title=title, author=author)
+
+def notify_readers():
+    for order in BookRequest.objects.filter(notified=False):
+        available = Book.objects.filter(
+            title__iexact=order.title, author__iexact=order.author, stock__gt=0
+        ).exists()
+        if available and send_mail(
+            "Книга в наличии", f"Поступила книга «{order.title}».", None, [order.email]
+        ):
+            order.notified = True
+            order.save(update_fields=["notified"])
+
+# request_book("Иван", "ivan@example.com", "Капитанская дочка", "Пушкин")
+# notify_readers()
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_08
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_08
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Укажи книгу, которой нет.
+Добавь экземпляры в админке, вызови notify_readers(). Повторная заявка
+при наличии создаёт покупку и уменьшает остаток.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    request_book("Иван", "ivan@example.com", "Капитанская дочка", "Пушкин")
+    # После поступления книги:
+    notify_readers()
+
+
+ВАРИАНТ 09 — Автостоянка
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 14.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_09"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class ParkingStay(models.Model):
+    plate = models.CharField(max_length=180)
+    brand = models.CharField(max_length=180)
+    owner = models.CharField(max_length=180)
+    entered_at = models.DateTimeField()
+    left_at = models.DateTimeField(blank=True, null=True)
+    hourly_rate = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    discount = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    paid = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+
+    def __str__(self):
+        return self.plate
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.utils import timezone
+from decimal import Decimal, ROUND_CEILING
+from .models import ParkingStay
+
+def balance(stay_id):
+    stay = ParkingStay.objects.get(pk=stay_id)
+    end = stay.left_at or timezone.now()
+    seconds = (end - stay.entered_at).total_seconds()
+    if seconds < 0:
+        raise ValueError("Время выезда раньше въезда")
+    hours = (Decimal(str(seconds)) / 3600).to_integral_value(rounding=ROUND_CEILING)
+    total = max(hours * stay.hourly_rate - stay.discount, Decimal("0"))
+    return total, max(total - stay.paid, Decimal("0"))
+
+# balance(1)  # (начислено, долг)
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_09
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_09
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Заведи машину с въездом и выездом через 90 минут. При тарифе 100,
+скидке 20 и оплате 50 получишь 180 начислено, 130 долг. Скидка хранится
+в рублях; за неполный час начисляется как за полный.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    balance(1)
+
+
+ВАРИАНТ 10 — Гостиница
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 15.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_10"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Room(models.Model):
+    number = models.CharField(max_length=180, unique=True)
+    beds = models.PositiveIntegerField()
+
+    def __str__(self):
+        return self.number
+
+
+class Guest(models.Model):
+    name = models.CharField(max_length=180)
+    phone = models.CharField(max_length=180)
+
+    def __str__(self):
+        return self.name
+
+
+class Reservation(models.Model):
+    room = models.ForeignKey(Room, on_delete=models.PROTECT)
+    guest = models.ForeignKey(Guest, on_delete=models.PROTECT)
+    arrival = models.DateField()
+    departure = models.DateField()
+    party_size = models.PositiveIntegerField()
+    checked_in = models.BooleanField(default=False)
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.db import transaction
+from .models import Reservation, Room
+
+def free_rooms(arrival, departure, guests=1):
+    if arrival >= departure or guests < 1:
+        raise ValueError("Проверь даты и число гостей")
+    busy = Reservation.objects.filter(
+        arrival__lt=departure, departure__gt=arrival
+    ).values("room_id")
+    return Room.objects.filter(beds__gte=guests).exclude(pk__in=busy)
+
+@transaction.atomic
+def reserve(room_id, guest_id, arrival, departure, guests):
+    room = Room.objects.select_for_update().get(pk=room_id)
+    if not free_rooms(arrival, departure, guests).filter(pk=room.pk).exists():
+        raise ValueError("Номер занят или не вмещает гостей")
+    return Reservation.objects.create(
+        room=room, guest_id=guest_id, arrival=arrival,
+        departure=departure, party_size=guests,
+    )
+
+def check_in(reservation_id):
+    reservation = Reservation.objects.get(pk=reservation_id)
+    reservation.checked_in = True
+    reservation.save(update_fields=["checked_in"])
+
+# from datetime import date
+# reserve(1, 1, date(2027, 1, 2), date(2027, 1, 4), 2)
+# check_in(1)
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_10
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_10
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Добавь номер на двоих и гостя. Забронируй целый номер, затем отметь
+заселение. Пересекающиеся даты не пройдут; заезд в день выезда разрешён.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    from datetime import date
+    reserve(1, 1, date(2027, 1, 2), date(2027, 1, 4), 2)
+    check_in(1)
+
+
+ВАРИАНТ 11 — Детективное агентство
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 15.
+
 ===== НАЧАЛО КОДА =====
 from pathlib import Path
 import subprocess
@@ -236,3 +1532,166 @@ run("manage.py", "makemigrations", APP_NAME)
 run("manage.py", "migrate")
 print(f"Готово: {project}")
 ===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd detective_agency
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd detective_agency
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+Отчёт по оплатам: http://127.0.0.1:8000/
+
+ПРОВЕРКА
+1. Открой /admin/ и войди администратором.
+2. Добавь вымышленного клиента и его контакты в разделе «Клиенты».
+3. В разделе «Услуги» выбери клиента, введи название, дату оказания,
+   стоимость 1000 и оплату 600. Нажми «Сохранить».
+4. Открой главную. В отчёте будет начислено 1000 ₽, оплачено 600 ₽,
+   остаток 400 ₽. Услуги с пустой датой остаются в админке до оказания.
+
+На защите: Client хранит клиентов, Work хранит услуги. ForeignKey
+связывает услугу с клиентом. Представление report отбирает оказанные
+услуги по дате, считает суммы через Sum и передаёт их в HTML-шаблон.
+Админка даёт формы ввода, SQLite хранит записи.
+
+
+ВАРИАНТ 12 — Музей
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 15.
+
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
+
+
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
+
+
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
+
+
+PROJECT_FOLDER = "rkis_variant_12"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
+
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
+
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+''', append=True)
+
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
+
+
+class Exhibit(models.Model):
+    inventory_number = models.CharField(max_length=180, unique=True)
+    title = models.CharField(max_length=180)
+    description = models.TextField()
+    received_on = models.DateField()
+
+    def __str__(self):
+        return self.inventory_number
+
+
+class Inventory(models.Model):
+    date = models.DateField()
+
+
+class InventoryCheck(models.Model):
+    inventory = models.ForeignKey(Inventory, on_delete=models.CASCADE)
+    exhibit = models.ForeignKey(Exhibit, on_delete=models.PROTECT)
+    present = models.BooleanField(default=False)
+    notes = models.TextField(blank=True)
+''')
+
+write_file('domain/admin.py', r'''
+from django.apps import apps
+from django.contrib import admin
+
+for model in apps.get_app_config("domain").get_models():
+    admin.site.register(model)
+''')
+
+write_file('domain/operations.py', r'''
+from django.db import transaction
+from .models import Exhibit, Inventory, InventoryCheck
+
+@transaction.atomic
+def begin_inventory(day):
+    inventory = Inventory.objects.create(date=day)
+    InventoryCheck.objects.bulk_create(
+        InventoryCheck(inventory=inventory, exhibit=exhibit)
+        for exhibit in Exhibit.objects.filter(received_on__lte=day)
+    )
+    return inventory
+
+def report(inventory_id):
+    return list(
+        InventoryCheck.objects.filter(inventory_id=inventory_id)
+        .order_by("exhibit__inventory_number")
+        .values_list("exhibit__inventory_number", "exhibit__title", "present", "notes")
+    )
+
+# from datetime import date
+# begin_inventory(date.today())
+# report(1)
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
+
+ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
+
+Windows • в том же PowerShell
+    cd rkis_variant_12
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    cd rkis_variant_12
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/
+
+Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
+Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+В открывшейся консоли Python введи: from domain.operations import *
+Затем выполни нужный пример из блока «Проверка».
+
+ПРОВЕРКА
+Внеси два экспоната. Запусти сверку и отметь найденный экземпляр через
+Inventory checks в админке. В отчёте True обозначает найденный, False —
+экземпляр, отсутствие которого ещё нужно проверить.
+
+Пример для консоли (замени ID на свои, если они отличаются)
+    from datetime import date
+    inventory = begin_inventory(date.today())
+    # Отметь найденные экспонаты в админке, затем:
+    report(inventory.pk)
