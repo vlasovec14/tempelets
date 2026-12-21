@@ -1,991 +1,238 @@
-РКИС — ПРАКТИКА DJANGO И РЕШЕНИЯ 12 ВАРИАНТОВ
+ВАРИАНТ 11 — ДЕТЕКТИВНОЕ АГЕНТСТВО
+Источник «Предметные области.pdf», стр. 1. В прежней шпаргалке — стр. 15.
+
+ЗАДАНИЕ
+Хранить сведения о клиентах агентства и оказанных услугах. Вести учёт
+начисленных и полученных средств. В админке вносятся клиенты, услуги,
+даты и оплаты. На главной странице сотрудник видит список оказанных
+услуг, общую стоимость, сумму оплат и разницу.
 
 01. КОМАНДЫ ЗАПУСКА
 
-Запускай команды из терминала. Код из блоков с именами файлов вставляй в редактор.
-Для примера используется Django 5.2, Python 3.10+ и SQLite.
-Сам practice.txt — памятка с кодом. Сайт запускается командой manage.py из папки проекта.
+Скопируй весь Python между отметками «НАЧАЛО КОДА» и «КОНЕЦ КОДА» в один
+файл build_project.py. Отметки не копируй. Сохрани файл как UTF-8.
+Открой терминал в папке с этим файлом и выполни команды сверху вниз.
 
-LINUX • новый проект для тренировки
-    mkdir rkis-shop
-    cd rkis-shop
-    python3 -m venv "$HOME/rkis-env"
-    source "$HOME/rkis-env/bin/activate"
-    python -m pip install "Django>=5.2,<5.3" Pillow
-    python -m django startproject config .
-    python manage.py startapp shop
-    mkdir -p shop/templates/shop
-
-WINDOWS • PowerShell, новый проект для тренировки
-    mkdir rkis-shop
-    cd rkis-shop
+Windows / PowerShell
     py -m venv "$env:USERPROFILE\rkis-env"
     $py = "$env:USERPROFILE\rkis-env\Scripts\python.exe"
-    & $py -m pip install "Django>=5.2,<5.3" Pillow
-    & $py -m django startproject config .
-    & $py manage.py startapp shop
-    New-Item -ItemType Directory -Force shop/templates/shop
-
-Теперь заполните файлы из раздела 02. Включите shop и задайте AUTH_USER_MODEL
-до первой миграции. Затем выполните команды из папки с manage.py.
-
-LINUX
-    python manage.py check
-    python manage.py makemigrations shop
-    python manage.py migrate
-    python manage.py createsuperuser
-    python manage.py runserver
-
-WINDOWS • в том же окне PowerShell
-    & $py manage.py check
-    & $py manage.py makemigrations shop
-    & $py manage.py migrate
+    & $py -m pip install "Django>=5.2,<5.3"
+    & $py build_project.py
+    cd detective_agency
     & $py manage.py createsuperuser
     & $py manage.py runserver
 
-Открой http://127.0.0.1:8000/. Админка — http://127.0.0.1:8000/admin/.
-Чтобы остановить сервер, нажми Ctrl+C. Виртуальное окружение хранится вне проекта.
+Linux / локальная тренировка
+    python3 -m venv "$HOME/rkis-env"
+    source "$HOME/rkis-env/bin/activate"
+    python -m pip install "Django>=5.2,<5.3"
+    python build_project.py
+    cd detective_agency
+    python manage.py createsuperuser
+    python manage.py runserver
 
-ЭКЗАМЕНАЦИОННЫЙ LINUX-СЕРВЕР
-1. В Moodle открой «сервер», войди в панель, выбери модуль и Django.
-2. Дождись готовности контейнера. Используй команды из своей панели: третья
-   монтирует папку для редактора, первая подключает терминал к контейнеру.
-3. Проверь, что терминал открыт в папке проекта: pwd, затем ls -la.
-   В папке с manage.py запусти python3 -m django --version и
-   python3 manage.py check. Если панель даёт другой Python, используй его.
-4. Если проект уже выдан, сохрани его настройки запуска. Применяй миграции
-   и запускай сайт на адресе и порте из инструкции панели.
-   Пример только для контейнера, в котором панель просит порт 8000:
-       python3 manage.py runserver 0.0.0.0:8000
-   Для просмотра из браузера используй ссылку сайта из панели.
-5. Если снаружи 503, проверь вывод команды запуска и порт внутри контейнера:
-       curl -I http://127.0.0.1:8000/
-   Если сервер отвечает внутри, сравни порт с указанным в панели. Если внутри
-   тоже ошибка, смотри первую ошибку в терминале запуска. Если импорт Django
-   красный только в PyCharm, выбери тот интерпретатор, которым запускаешь проект.
+Скрипт создаёт новую папку detective_agency рядом с build_project.py и
+сам применяет миграции. Для createsuperuser введи логин, почту и пароль.
+При вводе пароля в терминале символы не видны. В PyCharm открой папку
+detective_agency, в ней уже лежит manage.py.
 
-Официальная справка по запуску: https://docs.djangoproject.com/en/5.2/intro/tutorial01/
-Настройка модели пользователя: https://docs.djangoproject.com/en/5.2/topics/auth/customizing/
+На сервере техникума сначала подключись командой своей панели. Проверь
+pwd и ls -la. Если Django уже установлен, возьми тот Python, который
+использует выданное окружение, например python3. Для запуска используй
+порт из панели. Пример для порта 8000:
+    python3 manage.py runserver 0.0.0.0:8000
+Сайт открывай по ссылке из панели. При 503 проверь вывод runserver
+и совпадение порта. Если уже выдан готовый проект с manage.py, скрипт
+создаст новый проект отдельно, поэтому проверь, какую папку запускает панель.
 
-ОГЛАВЛЕНИЕ
-В Блокноте для перехода по номеру строки выключи «Перенос по словам» и нажми
-Ctrl+G. В Блокноте и на GitHub можно искать заголовок по Ctrl+F.
-Строка    3 | 01. КОМАНДЫ ЗАПУСКА | локально и на Linux-сервере
-Строка   89 | 02. ОБЩАЯ ПРАКТИКА — ИНТЕРНЕТ-МАГАЗИН | увязка с заданием и полный код
-Строка  384 | 03. ПРЕДМЕТНЫЕ ВАРИАНТЫ | как подключить модули
-Строка  420 | ВАРИАНТ 01 — Органайзер | исходник стр. 1, шпаргалка стр. 12
-Строка  465 | ВАРИАНТ 02 — Лаборатория | исходник стр. 1, шпаргалка стр. 12
-Строка  497 | ВАРИАНТ 03 — Химчистка | исходник стр. 1, шпаргалка стр. 12
-Строка  535 | ВАРИАНТ 04 — Учёт нарушений ПДД | исходник стр. 1, шпаргалка стр. 13
-Строка  579 | ВАРИАНТ 05 — Картотека автомагазина | исходник стр. 1, шпаргалка стр. 13
-Строка  635 | ВАРИАНТ 06 — Учёт медицинских записей | исходник стр. 1, шпаргалка стр. 13
-Строка  685 | ВАРИАНТ 07 — Автокасса | исходник стр. 1, шпаргалка стр. 14
-Строка  734 | ВАРИАНТ 08 — Книжный магазин | исходник стр. 1, шпаргалка стр. 14
-Строка  798 | ВАРИАНТ 09 — Автостоянка | исходник стр. 1, шпаргалка стр. 14
-Строка  836 | ВАРИАНТ 10 — Гостиница | исходник стр. 1, шпаргалка стр. 15
-Строка  898 | ВАРИАНТ 11 — Детективное агентство | исходник стр. 1, шпаргалка стр. 15
-Строка  941 | ВАРИАНТ 12 — Музей | исходник стр. 1, шпаргалка стр. 15
+02. КАК ПРОВЕРИТЬ И ПОКАЗАТЬ ПРЕПОДАВАТЕЛЮ
 
-02. ОБЩАЯ ПРАКТИКА — ИНТЕРНЕТ-МАГАЗИН
-Источник: «Вопросы РКИС (3).docx», практическая часть начинается на стр. 2.
-Разбор с кодом в предыдущей шпаргалке: стр. 19–27.
-В шаблонах используется {% url %}, чтобы брать адреса по именам маршрутов.
+1. Открой http://127.0.0.1:8000/admin/ и войди администратором.
+2. В разделе «Клиенты» добавь вымышленного клиента и его контакты.
+3. В разделе «Услуги» выбери этого клиента. Введи название услуги,
+   дату оказания, стоимость 1000 и оплату 600. Нажми «Сохранить».
+4. Открой http://127.0.0.1:8000/. В отчёте будет оказанная услуга.
+   Ожидаемые суммы: начислено 1000 ₽, оплачено 600 ₽, остаток 400 ₽.
+5. Если дату оказания оставить пустой, услуга останется в админке
+   и появится в отчёте после указания даты.
 
+Что сказать на защите
+Client — модель клиента. Work — модель услуги. ForeignKey связывает
+каждую услугу с одним клиентом. Дата оказания определяет, попадает ли
+услуга в отчёт. Представление report получает оказанные услуги,
+считает суммы через Sum и передаёт их в HTML-шаблон. Админка даёт формы
+ввода, SQLite хранит записи. Отчёт открывается сотрудникам.
 
-config/settings.py • добавить в конец файла
-    INSTALLED_APPS += ["shop"]
-
-    AUTH_USER_MODEL = "shop.User"
-    LOGIN_URL = "login"
-    LOGIN_REDIRECT_URL = "home"
-    LOGOUT_REDIRECT_URL = "home"
-
-    MEDIA_URL = "/media/"
-    MEDIA_ROOT = BASE_DIR / "media"
-
-shop/models.py
-    from django.conf import settings
-    from django.contrib.auth.models import AbstractUser
-    from django.db import models
+03. КОД ДЛЯ КОПИРОВАНИЯ
+===== НАЧАЛО КОДА =====
+from pathlib import Path
+import subprocess
+import sys
 
 
-    class User(AbstractUser):
-        email = models.EmailField(unique=True)
-        avatar = models.ImageField(upload_to="avatars/")
+def run(*args):
+    subprocess.run([sys.executable, *args], cwd=project, check=True)
 
 
-    class Service(models.Model):
-        title = models.CharField(max_length=150)
-        image = models.ImageField(upload_to="services/")
-        description = models.TextField()
-        created_at = models.DateTimeField(auto_now_add=True)
-
-        def __str__(self):
-            return self.title
-
-
-    class Order(models.Model):
-        user = models.ForeignKey(
-            settings.AUTH_USER_MODEL, on_delete=models.CASCADE
-        )
-        service = models.ForeignKey(Service, on_delete=models.PROTECT)
-        created_at = models.DateTimeField(auto_now_add=True)
-
-shop/admin.py
-    from django.contrib import admin
-    from .models import Order, Service
-
-    admin.site.register(Service)
-    @admin.register(Order)
-    class OrderAdmin(admin.ModelAdmin):
-        list_display = ("id", "user", "service", "created_at")
-
-shop/forms.py
-    from django.contrib.auth.forms import UserCreationForm
-    from .models import User
+def write_file(name, content, append=False):
+    target = project / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("a" if append else "w", encoding="utf-8") as file:
+        if append:
+            file.write("\n")
+        file.write(content)
 
 
-    class RegisterForm(UserCreationForm):
-        class Meta(UserCreationForm.Meta):
-            model = User
-            fields = ("avatar", "first_name", "email", "username")
+PROJECT_FOLDER = "detective_agency"
+APP_NAME = "domain"
+project = Path(__file__).resolve().parent / PROJECT_FOLDER
+if project.exists():
+    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
 
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            self.fields["first_name"].required = True
+# Проверяем зависимости до создания папки.
+import django
+project.mkdir()
+run("-m", "django", "startproject", "config", ".")
+run("manage.py", "startapp", APP_NAME)
 
-shop/views.py
-    from django.contrib.auth.decorators import login_required
-    from django.shortcuts import get_object_or_404, redirect, render
-    from django.views.decorators.http import require_POST
+write_file('config/settings.py', r'''
+INSTALLED_APPS += ["domain"]
+LANGUAGE_CODE = "ru"
+''', append=True)
 
-    from .forms import RegisterForm
-    from .models import Order, Service
+write_file('config/urls.py', r'''
+from django.contrib import admin
+from django.urls import path
 
+from domain.views import report
 
-    def home(request):
-        items = Service.objects.order_by("-created_at", "-pk")[:5]
-        return render(request, "shop/list.html", {
-            "heading": "Наш магазин", "items": items, "is_home": True,
-        })
+urlpatterns = [
+    path("", report, name="report"),
+    path("admin/", admin.site.urls),
+]
+''')
 
-
-    def catalog(request):
-        items = Service.objects.order_by("-created_at", "-pk")
-        return render(request, "shop/list.html", {
-            "heading": "Каталог", "items": items,
-        })
-
-
-    def search(request):
-        query = request.GET.get("q", "").strip()
-        words = query.casefold().split()
-        items = []
-        if words:
-            for item in Service.objects.all():
-                haystack = f"{item.title} {item.description}".casefold()
-                if all(word in haystack for word in words):
-                    items.append(item)
-        return render(request, "shop/list.html", {
-            "heading": "Результаты поиска", "items": items, "query": query,
-        })
+write_file('domain/models.py', r'''
+from django.core.validators import MinValueValidator
+from django.db import models
 
 
-    def detail(request, pk):
-        item = get_object_or_404(Service, pk=pk)
-        return render(request, "shop/detail.html", {"item": item})
+class Client(models.Model):
+    name = models.CharField("ФИО клиента", max_length=180)
+    contacts = models.CharField("Контакты", max_length=180)
+
+    class Meta:
+        verbose_name = "клиент"
+        verbose_name_plural = "клиенты"
+
+    def __str__(self):
+        return self.name
 
 
-    def register(request):
-        if request.method == "POST":
-            form = RegisterForm(request.POST, request.FILES)
-            if form.is_valid():
-                form.save()
-                return redirect("login")
-        else:
-            form = RegisterForm()
-        return render(request, "shop/form.html", {
-            "form": form, "heading": "Регистрация",
-        })
+class Work(models.Model):
+    client = models.ForeignKey(Client, verbose_name="Клиент", on_delete=models.PROTECT)
+    title = models.CharField("Услуга", max_length=180)
+    completed_on = models.DateField("Дата оказания", blank=True, null=True)
+    price = models.DecimalField(
+        "Стоимость", max_digits=10, decimal_places=2, validators=[MinValueValidator(0)]
+    )
+    paid = models.DecimalField(
+        "Оплачено", max_digits=10, decimal_places=2,
+        default=0, validators=[MinValueValidator(0)],
+    )
+
+    class Meta:
+        verbose_name = "услуга"
+        verbose_name_plural = "услуги"
+
+    def __str__(self):
+        return f"{self.title} — {self.client}"
+''')
+
+write_file('domain/admin.py', r'''
+from django.contrib import admin
+
+from .models import Client, Work
 
 
-    @login_required
-    @require_POST
-    def order_create(request, pk):
-        item = get_object_or_404(Service, pk=pk)
-        Order.objects.create(user=request.user, service=item)
-        return redirect("profile")
+@admin.register(Client)
+class ClientAdmin(admin.ModelAdmin):
+    list_display = ("name", "contacts")
+    search_fields = ("name", "contacts")
 
 
-    @login_required
-    def profile(request):
-        orders = Order.objects.filter(user=request.user)
-        orders = orders.select_related("service").order_by("-created_at")
-        return render(request, "shop/profile.html", {"orders": orders})
+@admin.register(Work)
+class WorkAdmin(admin.ModelAdmin):
+    list_display = ("title", "client", "completed_on", "price", "paid")
+    list_filter = ("completed_on",)
+    search_fields = ("title", "client__name")
+''')
+
+write_file('domain/views.py', r'''
+from decimal import Decimal
+
+from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models import Sum
+from django.shortcuts import render
+
+from .models import Work
 
 
-    @login_required
-    def order_detail(request, pk):
-        order = get_object_or_404(
-            Order.objects.select_related("service"),
-            pk=pk, user=request.user,
-        )
-        return render(request, "shop/order.html", {"order": order})
+@staff_member_required
+def report(request):
+    works = Work.objects.filter(completed_on__isnull=False)
+    totals = works.aggregate(
+        billed=Sum("price", default=Decimal("0")),
+        received=Sum("paid", default=Decimal("0")),
+    )
+    return render(request, "domain/report.html", {
+        "works": works.select_related("client").order_by("-completed_on", "-pk"),
+        "billed": totals["billed"],
+        "received": totals["received"],
+        "balance": totals["billed"] - totals["received"],
+    })
+''')
 
-config/urls.py
-    from django.conf import settings
-    from django.conf.urls.static import static
-    from django.contrib import admin
-    from django.contrib.auth.views import LoginView, LogoutView
-    from django.urls import path
-
-    from shop import views
-
-    urlpatterns = [
-        path("admin/", admin.site.urls),
-        path("", views.home, name="home"),
-        path("register", views.register, name="register"),
-        path("login", LoginView.as_view(
-            template_name="shop/form.html",
-            extra_context={"heading": "Вход"},
-        ), name="login"),
-        path("logout", LogoutView.as_view(), name="logout"),
-        path("service", views.catalog, name="catalog"),
-        path("service/<int:pk>", views.detail, name="detail"),
-        path("search_result", views.search, name="search"),
-        path("service/<int:pk>/order", views.order_create, name="order_create"),
-        path("profile", views.profile, name="profile"),
-        path("orders/<int:pk>", views.order_detail, name="order_detail"),
-    ]
-
-    if settings.DEBUG:
-        urlpatterns += static(
-            settings.MEDIA_URL, document_root=settings.MEDIA_ROOT
-        )
-
-shop/templates/shop/base.html
-    <!doctype html>
-    <html lang="ru">
-    <head>
-      <meta charset="utf-8">
-      <title>Магазин</title>
-    </head>
-    <body>
-      <header>
-        <a href="{% url 'home' %}">Магазин</a> |
-        <a href="{% url 'catalog' %}">Каталог</a> |
-        {% if user.is_authenticated %}
-          <a href="{% url 'profile' %}">Профиль</a>
-          <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit">Выйти</button>
-          </form>
-        {% else %}
-          <a href="{% url 'login' %}">Вход</a> |
-          <a href="{% url 'register' %}">Регистрация</a>
-        {% endif %}
-      </header>
-
-      <form method="get" action="{% url 'search' %}">
-        <input name="q" value="{{ query }}" placeholder="Что ищем?">
-        <button type="submit">Найти</button>
-      </form>
-
-      <main>{% block content %}{% endblock %}</main>
-    </body>
-    </html>
-
-shop/templates/shop/list.html
-    {% extends "shop/base.html" %}
-    {% block content %}
-      <h1>{{ heading }}</h1>
-      {% if is_home %}
-        <p>Каталог товаров и услуг нашей фирмы.</p>
-        <h2>Последние добавленные позиции</h2>
-      {% endif %}
-      {% for item in items %}
-        <article>
-          <h3><a href="{% url 'detail' item.pk %}">{{ item.title }}</a></h3>
-          <img src="{{ item.image.url }}" alt="{{ item.title }}" width="180">
-        </article>
+write_file('domain/templates/domain/report.html', r'''
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Детективное агентство</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; margin: 2rem auto; max-width: 850px; padding: 0 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .6rem; border-bottom: 1px solid #ccc; text-align: left; }
+  </style>
+</head>
+<body>
+  <nav><a href="{% url 'admin:index' %}">Управление клиентами и услугами</a></nav>
+  <h1>Детективное агентство</h1>
+  <h2>Учёт оказанных услуг</h2>
+  <p>Начислено {{ billed|floatformat:2 }} ₽ · Оплачено {{ received|floatformat:2 }} ₽ ·
+     Остаток к оплате {{ balance|floatformat:2 }} ₽</p>
+  <table>
+    <thead><tr><th>Клиент</th><th>Услуга</th><th>Дата</th><th>Стоимость</th><th>Оплачено</th></tr></thead>
+    <tbody>
+      {% for work in works %}
+        <tr>
+          <td>{{ work.client }}</td>
+          <td>{{ work.title }}</td>
+          <td>{{ work.completed_on|date:"d.m.Y" }}</td>
+          <td>{{ work.price|floatformat:2 }} ₽</td>
+          <td>{{ work.paid|floatformat:2 }} ₽</td>
+        </tr>
       {% empty %}
-        <p>Подходящих позиций пока нет.</p>
+        <tr><td colspan="5">Оказанных услуг пока нет.</td></tr>
       {% endfor %}
-    {% endblock %}
-
-shop/templates/shop/detail.html
-    {% extends "shop/base.html" %}
-    {% block content %}
-      <h1>{{ item.title }}</h1>
-      <img src="{{ item.image.url }}" alt="{{ item.title }}" width="280">
-      <p>{{ item.description }}</p>
-      {% if user.is_authenticated %}
-        <form method="post" action="{% url 'order_create' item.pk %}">
-          {% csrf_token %}
-          <button type="submit">Заказать</button>
-        </form>
-      {% else %}
-        <a href="{% url 'login' %}">Войти, чтобы заказать</a>
-      {% endif %}
-    {% endblock %}
-
-shop/templates/shop/form.html
-    {% extends "shop/base.html" %}
-    {% block content %}
-      <h1>{{ heading }}</h1>
-      <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Продолжить</button>
-      </form>
-    {% endblock %}
-
-shop/templates/shop/profile.html
-    {% extends "shop/base.html" %}
-    {% block content %}
-      <h1>Профиль</h1>
-      {% if user.avatar %}
-        <img src="{{ user.avatar.url }}" alt="Аватар" width="100">
-      {% endif %}
-      <p>Имя: {{ user.first_name }}</p>
-      <p>Логин: {{ user.username }}</p>
-      <p>Почта: {{ user.email }}</p>
-      <h2>Мои заказы</h2>
-      <ul>
-      {% for order in orders %}
-        <li><a href="{% url 'order_detail' order.pk %}">
-          №{{ order.pk }} - {{ order.service.title }}
-        </a></li>
-      {% empty %}
-        <li>Заказов пока нет.</li>
-      {% endfor %}
-      </ul>
-    {% endblock %}
-
-shop/templates/shop/order.html
-    {% extends "shop/base.html" %}
-    {% block content %}
-      <h1>Заказ №{{ order.pk }}</h1>
-      <p>Позиция: {{ order.service.title }}</p>
-      <p>Дата заказа: {{ order.created_at|date:"d.m.Y H:i" }}</p>
-      <a href="{% url 'profile' %}">К моим заказам</a>
-    {% endblock %}
-
-ПРОВЕРКА МАГАЗИНА
-1. В админке добавь шесть позиций Services с изображениями. Открой главную:
-   видны пять последних. В /service видны все шесть.
-2. Найди позицию по части названия через /search_result. Открой её карточку.
-3. В /register загрузи аватар, введи имя, email, логин и два раза пароль.
-   После успеха откроется /login. Повторный email или логин должен дать ошибку.
-4. Войди. Оформи заказ из карточки. В /profile проверь данные и детали заказа.
-   Через второй аккаунт чужой заказ по прямой ссылке должен вернуть 404.
-5. Выйди через кнопку в шапке. Профиль должен переадресовать на вход.
-
-03. ПРЕДМЕТНЫЕ ВАРИАНТЫ
-
-Источник всех 12 заданий — «Предметные области.pdf», страница 1. Сейчас
-в этом PDF одна физическая страница. В оглавлении также указаны страницы
-предыдущей шпаргалки «РКИС — подготовка к контрольной 3».
-
-Ниже — отдельные учебные реализации предметных модулей. Формы ввода и списки
-работают через админку Django, специальные операции показаны в Django shell.
-
-Как собрать один вариант в отдельном проекте:
-1. Создай свежий проект по разделу 01, но вместо startapp shop выполни
-   python manage.py startapp domain. На Windows используй & $py вместо python.
-2. Добавь "domain" в INSTALLED_APPS. Для этой сборки оставь стандартного
-   пользователя Django. Настройки и файлы из раздела 02 сюда не копируй.
-3. В domain/models.py сначала вставь общие импорты ниже, затем модели одного
-   варианта. В domain/operations.py вставь блок операций этого же варианта.
-4. Содержимое domain/admin.py приведено ниже. После этого выполни check,
-   makemigrations domain, migrate, createsuperuser, runserver (см. раздел 01).
-5. Открой /admin/ и заведи учебные записи в порядке из проверки. Операции
-   выполняй в отдельном терминале: python manage.py shell, затем импортируй
-   функции из domain.operations. В примерах 1 — ID записи, подставь свой ID.
-   Для другого варианта создай отдельную папку проекта с отдельной базой.
-
-domain/models.py • общие импорты
-    from django.core.validators import MinValueValidator
-    from django.db import models
-
-domain/admin.py • одинаковый для всех вариантов
-    from django.apps import apps
-    from django.contrib import admin
-
-    for model in apps.get_app_config("domain").get_models():
-        admin.site.register(model)
-
-
-
-ВАРИАНТ 01 — Органайзер
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
-domain/models.py • ниже общих импортов
-    class Contact(models.Model):
-        name = models.CharField(max_length=180)
-        phone = models.CharField(max_length=180)
-        address = models.TextField()
-        organization = models.CharField(max_length=180, blank=True)
-
-        def __str__(self):
-            return self.name
-
-
-    class Meeting(models.Model):
-        title = models.CharField(max_length=180)
-        starts_at = models.DateTimeField()
-        contact = models.ForeignKey(Contact, on_delete=models.SET_NULL, blank=True, null=True)
-        notes = models.TextField(blank=True)
-
-        def __str__(self):
-            return self.title
-
-domain/operations.py
-    from django.db.models import Q
-    from django.utils import timezone
-    from .models import Contact, Meeting
-
-    def find_contacts(query):
-        query = query.strip()
-        if not query:
-            return Contact.objects.none()
-        return Contact.objects.filter(
-            Q(name__icontains=query) | Q(organization__icontains=query)
-            | Q(phone__contains=query) | Q(address__icontains=query)
-        )
-
-    def schedule(day):
-        return Meeting.objects.filter(starts_at__date=day).order_by("starts_at")
-
-    # find_contacts("3822"), schedule(timezone.localdate())
-
-Проверка
-Создай контакт и две встречи на сегодня. По части телефона найдётся контакт,
-а schedule покажет встречи в порядке времени.
-
-ВАРИАНТ 02 — Лаборатория
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
-domain/models.py • ниже общих импортов
-    class Employee(models.Model):
-        name = models.CharField(max_length=180)
-        sex = models.CharField(max_length=180)
-        age = models.PositiveIntegerField()
-        marital_status = models.CharField(max_length=180)
-        has_children = models.BooleanField(default=False)
-        position = models.CharField(max_length=180)
-        degree = models.CharField(max_length=180, blank=True)
-
-        def __str__(self):
-            return self.name
-
-domain/operations.py
-    from .models import Employee
-
-    def personnel(position="", parents_only=False):
-        result = Employee.objects.all()
-        if position:
-            result = result.filter(position__icontains=position)
-        if parents_only:
-            result = result.filter(has_children=True)
-        return result.order_by("name")
-
-    # personnel("инженер", parents_only=True)
-
-Проверка
-Создай двух сотрудников с разным семейным положением. Проверь выборку
-сотрудников с детьми; для кадровиков открой записи сотрудников в админке.
-
-ВАРИАНТ 03 — Химчистка
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
-domain/models.py • ниже общих импортов
-    class CleaningRequest(models.Model):
-        owner_name = models.CharField(max_length=180)
-        item_description = models.TextField()
-        service_type = models.CharField(max_length=180)
-        received_on = models.DateField()
-        price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        completed = models.BooleanField(default=False)
-
-        def __str__(self):
-            return self.owner_name
-
-domain/operations.py
-    from .models import CleaningRequest
-
-    def finish(request_id):
-        order = CleaningRequest.objects.get(pk=request_id)
-        order.completed = True
-        order.save(update_fields=["completed"])
-
-    def receipt(request_id):
-        order = CleaningRequest.objects.get(pk=request_id, completed=True)
-        return (
-            f"Квитанция №{order.pk}\nВладелец: {order.owner_name}\n"
-            f"Изделие: {order.item_description}\nУслуга: {order.service_type}\n"
-            f"Дата приёма: {order.received_on:%d.%m.%Y}\nК оплате: {order.price:.2f} руб."
-        )
-
-    # finish(1)
-    # print(receipt(1))
-
-Проверка
-Заведи заявку, отметь выполнение и выведи квитанцию. Для печати сохрани
-через Path("receipt.txt").write_text(receipt(1), encoding="utf-8") после
-from pathlib import Path. Открой файл и нажми Ctrl+P.
-
-ВАРИАНТ 04 — Учёт нарушений ПДД
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
-domain/models.py • ниже общих импортов
-    class Owner(models.Model):
-        name = models.CharField(max_length=180)
-
-        def __str__(self):
-            return self.name
-
-
-    class Car(models.Model):
-        plate = models.CharField(max_length=180, unique=True)
-        owner = models.ForeignKey(Owner, on_delete=models.PROTECT)
-
-        def __str__(self):
-            return self.plate
-
-
-    class Violation(models.Model):
-        car = models.ForeignKey(Car, on_delete=models.CASCADE)
-        violated_at = models.DateTimeField()
-        kind = models.CharField(max_length=180)
-        fine = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        paid = models.BooleanField(default=False)
-
-domain/operations.py
-    from django.db import transaction
-    from .models import Car, Violation
-
-    @transaction.atomic
-    def pay(violation_id):
-        car_id = Violation.objects.values_list("car_id", flat=True).get(pk=violation_id)
-        car = Car.objects.select_for_update().get(pk=car_id)
-        car.violation_set.filter(pk=violation_id).update(paid=True)
-        if not car.violation_set.filter(paid=False).exists():
-            car.delete()
-
-    # pay(1)
-
-Проверка
-Создай владельца, машину и два нарушения. После оплаты первого машина
-остаётся; после второго машина и её нарушения удаляются, владелец остаётся.
-Оплату проводи через pay, чтобы сработало правило удаления.
-
-ВАРИАНТ 05 — Картотека автомагазина
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
-domain/models.py • ниже общих импортов
-    class Vehicle(models.Model):
-        brand = models.CharField(max_length=180)
-        model_name = models.CharField(max_length=180)
-        engine_liters = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        produced_on = models.DateField()
-        available = models.BooleanField(default=True)
-
-
-    class CarRequest(models.Model):
-        client = models.CharField(max_length=180)
-        email = models.EmailField()
-        brand = models.CharField(max_length=180)
-        min_engine = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        notified = models.BooleanField(default=False)
-
-domain/operations.py
-    from django.core.mail import send_mail
-    from .models import CarRequest, Vehicle
-
-    def find_cars(brand, min_engine):
-        return Vehicle.objects.filter(
-            available=True, brand__iexact=brand, engine_liters__gte=min_engine
-        ).order_by("engine_liters")
-
-    def request_car(client, email, brand, min_engine):
-        matches = list(find_cars(brand, min_engine))
-        if matches:
-            return matches
-        return CarRequest.objects.create(
-            client=client, email=email, brand=brand, min_engine=min_engine
-        )
-
-    def notify_requests():
-        for order in CarRequest.objects.filter(notified=False):
-            if find_cars(order.brand, order.min_engine).exists():
-                sent = send_mail(
-                    "Автомобиль в наличии", f"Появился автомобиль марки {order.brand}.",
-                    None, [order.email],
-                )
-                if sent:
-                    order.notified = True
-                    order.save(update_fields=["notified"])
-
-    # request_car("Иван", "ivan@example.com", "Lada", "1.60")
-    # notify_requests()
-
-Проверка
-До запуска добавь в config/settings.py:
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-Сделай заявку без совпадений, добавь автомобиль в админке, вызови
-notify_requests(). Учебное письмо появится в терминале; повторный вызов
-его не напечатает. Для реальной отправки нужен настроенный почтовый сервер.
-
-ВАРИАНТ 06 — Учёт медицинских записей
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
-domain/models.py • ниже общих импортов
-    class Patient(models.Model):
-        name = models.CharField(max_length=180)
-        birth_date = models.DateField()
-        sex = models.CharField(max_length=180)
-        chronic_conditions = models.TextField(blank=True)
-
-        def __str__(self):
-            return self.name
-
-
-    class Doctor(models.Model):
-        name = models.CharField(max_length=180)
-        specialty = models.CharField(max_length=180)
-        contacts = models.CharField(max_length=180)
-
-        def __str__(self):
-            return self.name
-
-
-    class Visit(models.Model):
-        patient = models.ForeignKey(Patient, on_delete=models.PROTECT)
-        doctor = models.ForeignKey(Doctor, on_delete=models.PROTECT)
-        starts_at = models.DateTimeField()
-        diagnosis = models.TextField()
-
-domain/operations.py
-    from django.utils import timezone
-    from .models import Visit
-
-    def age(patient):
-        today = timezone.localdate()
-        birth = patient.birth_date
-        return today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
-
-    def add_visit(patient_id, doctor_id, starts_at, diagnosis):
-        return Visit.objects.create(
-            patient_id=patient_id, doctor_id=doctor_id,
-            starts_at=starts_at, diagnosis=diagnosis,
-        )
-
-    # add_visit(1, 1, timezone.now(), "Учебный диагноз")
-
-Проверка
-Создай вымышленных пациента и врача, добавь визит. Дата и время хранятся
-в starts_at, возраст вычисляется из даты рождения. Данные видит сотрудник
-с доступом к админке.
-
-ВАРИАНТ 07 — Автокасса
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
-domain/models.py • ниже общих импортов
-    class Trip(models.Model):
-        number = models.CharField(max_length=180)
-        route = models.CharField(max_length=180)
-        driver = models.CharField(max_length=180)
-        bus_type = models.CharField(max_length=180)
-        departure = models.DateTimeField()
-        price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        seats_left = models.PositiveIntegerField()
-
-        def __str__(self):
-            return self.number
-
-
-    class TicketRequest(models.Model):
-        trip = models.ForeignKey(Trip, on_delete=models.PROTECT)
-        passenger = models.CharField(max_length=180)
-        quantity = models.PositiveIntegerField()
-
-domain/operations.py
-    from django.db import transaction
-    from django.db.models import F
-    from .models import TicketRequest, Trip
-
-    def find_trips(route, day, quantity):
-        return Trip.objects.filter(
-            route__icontains=route, departure__date=day, seats_left__gte=quantity
-        ).order_by("departure")
-
-    @transaction.atomic
-    def book(trip_id, passenger, quantity):
-        if quantity < 1:
-            raise ValueError("Нужен хотя бы один билет")
-        updated = Trip.objects.filter(pk=trip_id, seats_left__gte=quantity).update(
-            seats_left=F("seats_left") - quantity
-        )
-        if not updated:
-            raise ValueError("Недостаточно мест или рейс не найден")
-        return TicketRequest.objects.create(trip_id=trip_id, passenger=passenger, quantity=quantity)
-
-    # book(1, "Иван", 2)
-
-Проверка
-Добавь рейс с двумя свободными местами. Найди его по маршруту и дате.
-Оформи два билета через book; свободных мест станет ноль, следующая
-попытка купить билет даст ошибку.
-
-ВАРИАНТ 08 — Книжный магазин
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
-domain/models.py • ниже общих импортов
-    class Book(models.Model):
-        author = models.CharField(max_length=180)
-        title = models.CharField(max_length=180)
-        publisher = models.CharField(max_length=180)
-        year = models.PositiveIntegerField()
-        price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        stock = models.PositiveIntegerField()
-
-        def __str__(self):
-            return self.title
-
-
-    class BookRequest(models.Model):
-        customer = models.CharField(max_length=180)
-        email = models.EmailField()
-        title = models.CharField(max_length=180)
-        author = models.CharField(max_length=180)
-        notified = models.BooleanField(default=False)
-
-        def __str__(self):
-            return self.title
-
-
-    class Purchase(models.Model):
-        customer = models.CharField(max_length=180)
-        book = models.ForeignKey(Book, on_delete=models.PROTECT)
-
-domain/operations.py
-    from django.core.mail import send_mail
-    from django.db import transaction
-    from django.db.models import F
-    from .models import Book, BookRequest, Purchase
-
-    @transaction.atomic
-    def request_book(customer, email, title, author):
-        book = Book.objects.filter(
-            title__iexact=title, author__iexact=author, stock__gt=0
-        ).order_by("pk").first()
-        if book and Book.objects.filter(pk=book.pk, stock__gt=0).update(stock=F("stock") - 1):
-            return Purchase.objects.create(customer=customer, book=book)
-        return BookRequest.objects.create(customer=customer, email=email, title=title, author=author)
-
-    def notify_readers():
-        for order in BookRequest.objects.filter(notified=False):
-            available = Book.objects.filter(
-                title__iexact=order.title, author__iexact=order.author, stock__gt=0
-            ).exists()
-            if available and send_mail(
-                "Книга в наличии", f"Поступила книга «{order.title}».", None, [order.email]
-            ):
-                order.notified = True
-                order.save(update_fields=["notified"])
-
-    # request_book("Иван", "ivan@example.com", "Капитанская дочка", "Пушкин")
-    # notify_readers()
-
-Проверка
-Включи консольную почту по варианту 05. Укажи книгу, которой нет.
-Добавь экземпляры в админке, вызови notify_readers(). Повторная заявка
-при наличии создаёт покупку и уменьшает остаток.
-
-ВАРИАНТ 09 — Автостоянка
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
-domain/models.py • ниже общих импортов
-    class ParkingStay(models.Model):
-        plate = models.CharField(max_length=180)
-        brand = models.CharField(max_length=180)
-        owner = models.CharField(max_length=180)
-        entered_at = models.DateTimeField()
-        left_at = models.DateTimeField(blank=True, null=True)
-        hourly_rate = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        discount = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        paid = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-
-        def __str__(self):
-            return self.plate
-
-domain/operations.py
-    from django.utils import timezone
-    from decimal import Decimal, ROUND_CEILING
-    from .models import ParkingStay
-
-    def balance(stay_id):
-        stay = ParkingStay.objects.get(pk=stay_id)
-        end = stay.left_at or timezone.now()
-        seconds = (end - stay.entered_at).total_seconds()
-        if seconds < 0:
-            raise ValueError("Время выезда раньше въезда")
-        hours = (Decimal(str(seconds)) / 3600).to_integral_value(rounding=ROUND_CEILING)
-        total = max(hours * stay.hourly_rate - stay.discount, Decimal("0"))
-        return total, max(total - stay.paid, Decimal("0"))
-
-    # balance(1)  # (начислено, долг)
-
-Проверка
-Заведи машину с въездом и выездом через 90 минут. При тарифе 100,
-скидке 20 и оплате 50 получишь 180 начислено, 130 долг. Скидка хранится
-в рублях; за неполный час начисляется как за полный.
-
-ВАРИАНТ 10 — Гостиница
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
-domain/models.py • ниже общих импортов
-    class Room(models.Model):
-        number = models.CharField(max_length=180, unique=True)
-        beds = models.PositiveIntegerField()
-
-        def __str__(self):
-            return self.number
-
-
-    class Guest(models.Model):
-        name = models.CharField(max_length=180)
-        phone = models.CharField(max_length=180)
-
-        def __str__(self):
-            return self.name
-
-
-    class Reservation(models.Model):
-        room = models.ForeignKey(Room, on_delete=models.PROTECT)
-        guest = models.ForeignKey(Guest, on_delete=models.PROTECT)
-        arrival = models.DateField()
-        departure = models.DateField()
-        party_size = models.PositiveIntegerField()
-        checked_in = models.BooleanField(default=False)
-
-domain/operations.py
-    from django.db import transaction
-    from .models import Reservation, Room
-
-    def free_rooms(arrival, departure, guests=1):
-        if arrival >= departure or guests < 1:
-            raise ValueError("Проверь даты и число гостей")
-        busy = Reservation.objects.filter(
-            arrival__lt=departure, departure__gt=arrival
-        ).values("room_id")
-        return Room.objects.filter(beds__gte=guests).exclude(pk__in=busy)
-
-    @transaction.atomic
-    def reserve(room_id, guest_id, arrival, departure, guests):
-        room = Room.objects.select_for_update().get(pk=room_id)
-        if not free_rooms(arrival, departure, guests).filter(pk=room.pk).exists():
-            raise ValueError("Номер занят или не вмещает гостей")
-        return Reservation.objects.create(
-            room=room, guest_id=guest_id, arrival=arrival,
-            departure=departure, party_size=guests,
-        )
-
-    def check_in(reservation_id):
-        reservation = Reservation.objects.get(pk=reservation_id)
-        reservation.checked_in = True
-        reservation.save(update_fields=["checked_in"])
-
-    # from datetime import date
-    # reserve(1, 1, date(2027, 1, 2), date(2027, 1, 4), 2)
-    # check_in(1)
-
-Проверка
-Добавь номер на двоих и гостя. Забронируй целый номер, затем отметь
-заселение. Пересекающиеся даты не пройдут; заезд в день выезда разрешён.
-
-ВАРИАНТ 11 — Детективное агентство
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
-domain/models.py • ниже общих импортов
-    class Client(models.Model):
-        name = models.CharField(max_length=180)
-        contacts = models.CharField(max_length=180)
-
-        def __str__(self):
-            return self.name
-
-
-    class Work(models.Model):
-        client = models.ForeignKey(Client, on_delete=models.PROTECT)
-        title = models.CharField(max_length=180)
-        completed_on = models.DateField(blank=True, null=True)
-        price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-        paid = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
-
-        def __str__(self):
-            return self.title
-
-domain/operations.py
-    from decimal import Decimal
-    from django.db.models import Sum
-    from .models import Work
-
-    def revenue(client_id=None):
-        works = Work.objects.filter(completed_on__isnull=False)
-        if client_id is not None:
-            works = works.filter(client_id=client_id)
-        amounts = works.aggregate(
-            billed=Sum("price", default=Decimal("0")),
-            received=Sum("paid", default=Decimal("0")),
-        )
-        return {**amounts, "balance": amounts["billed"] - amounts["received"]}
-
-    # revenue(1)
-
-Проверка
-Добавь клиента и оказанную услугу с датой выполнения, ценой 1000
-и оплатой 600. Итог по клиенту — начислено 1000, поступило 600,
-остаток 400. Услуги в работе в отчёт не входят.
-
-ВАРИАНТ 12 — Музей
-Источник — «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
-domain/models.py • ниже общих импортов
-    class Exhibit(models.Model):
-        inventory_number = models.CharField(max_length=180, unique=True)
-        title = models.CharField(max_length=180)
-        description = models.TextField()
-        received_on = models.DateField()
-
-        def __str__(self):
-            return self.inventory_number
-
-
-    class Inventory(models.Model):
-        date = models.DateField()
-
-
-    class InventoryCheck(models.Model):
-        inventory = models.ForeignKey(Inventory, on_delete=models.CASCADE)
-        exhibit = models.ForeignKey(Exhibit, on_delete=models.PROTECT)
-        present = models.BooleanField(default=False)
-        notes = models.TextField(blank=True)
-
-domain/operations.py
-    from django.db import transaction
-    from .models import Exhibit, Inventory, InventoryCheck
-
-    @transaction.atomic
-    def begin_inventory(day):
-        inventory = Inventory.objects.create(date=day)
-        InventoryCheck.objects.bulk_create(
-            InventoryCheck(inventory=inventory, exhibit=exhibit)
-            for exhibit in Exhibit.objects.filter(received_on__lte=day)
-        )
-        return inventory
-
-    def report(inventory_id):
-        return list(
-            InventoryCheck.objects.filter(inventory_id=inventory_id)
-            .order_by("exhibit__inventory_number")
-            .values_list("exhibit__inventory_number", "exhibit__title", "present", "notes")
-        )
-
-    # from datetime import date
-    # begin_inventory(date.today())
-    # report(1)
-
-Проверка
-Внеси два экспоната. Запусти сверку и отметь найденный экземпляр через
-Inventory checks в админке. В отчёте True обозначает найденный, False —
-экземпляр, отсутствие которого ещё нужно проверить.
+    </tbody>
+  </table>
+</body>
+</html>
+''')
+
+run("manage.py", "check")
+run("manage.py", "makemigrations", APP_NAME)
+run("manage.py", "migrate")
+print(f"Готово: {project}")
+===== КОНЕЦ КОДА =====
