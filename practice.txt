@@ -1,140 +1,100 @@
-РКИС — ГОТОВЫЕ БЛОКИ ДЛЯ КОПИРОВАНИЯ
+РКИС — 12 ВАРИАНТОВ DJANGO С КОДОМ ПО ФАЙЛАМ
 
-КУДА СОХРАНИТЬ КОД
+01. ПОДГОТОВЬ ПРОЕКТ
 
-На Windows заведи на рабочем столе папку RKIS. Внутри создай папку
-с номером своего варианта, например variant-11. Сохрани в ней один
-файл build_project.py. Код между отметками вставляй в этот файл целиком.
-В папке tempelets лежит памятка practice.txt, а проект создаётся отдельно.
+Выбери один вариант в оглавлении. Каждый блок ниже подписан путём,
+например domain/models.py. Создай или открой указанный файл в PyCharm,
+вставь в него код между отметками и сохрани. Отметки не копируй.
+Пути отсчитываются от папки с manage.py. Файлы .py и .html сохраняй в UTF-8.
 
-Пример для №11 «Детективное агентство» в PowerShell
-    $folder = Join-Path ([Environment]::GetFolderPath("Desktop")) "RKIS\variant-11"
-    New-Item -ItemType Directory -Force -Path $folder
-    Set-Location -LiteralPath $folder
+Если у тебя уже есть проект с manage.py, открой его папку и создай в нём
+приложение domain, если оно ещё отсутствует. Подключи приложение в
+настоящем settings.py проекта. Папка с settings.py может называться
+иначе, чем config. Для варианта №11 то же относится к корневому urls.py.
+Если в существующем файле уже есть свой код, добавляй нужные строки
+сохраняя действующие настройки и маршруты.
 
-Затем открой эту папку в Проводнике, создай build_project.py в Блокноте
-и выполни команды запуска ниже в том же терминале. После запуска скрипта
-открывай в PyCharm папку с manage.py, для №11 она называется detective_agency.
+Если проект создаёшь с нуля, открой терминал в пустой папке задания.
+На Windows это может быть Рабочий стол\RKIS\variant-11.
 
-Пример структуры на Windows для №11
-    Рабочий стол\RKIS\variant-11\build_project.py
-    Рабочий стол\RKIS\variant-11\detective_agency\manage.py
-
-На Linux для тренировок используй отдельную папку, например ~/rkis/variant-11:
-    mkdir -p ~/rkis/variant-11
-    cd ~/rkis/variant-11
-На сервере техникума создавай такую папку внутри своей доступной
-папки для работы и открывай в редакторе её примонтированную копию.
-
-01. КОМАНДЫ ЗАПУСКА
-
-Ниже 12 предметных вариантов. Твой вариант — №11 «Детективное агентство».
-Каждое задание — самостоятельный блок Python. Скопируй только нужное.
-Скопируй всё между двумя отметками «НАЧАЛО КОДА» и «КОНЕЦ КОДА» в файл
-build_project.py. Сами отметки не копируй. Сохрани файл в кодировке UTF-8.
-Открой терминал в папке с build_project.py. Запусти его по инструкции ниже.
-
-Windows • PowerShell
+Windows / PowerShell
     py -m venv "$env:USERPROFILE\rkis-env"
     $py = "$env:USERPROFILE\rkis-env\Scripts\python.exe"
     & $py -m pip install "Django>=5.2,<5.3"
-    & $py build_project.py
+    & $py -m django startproject config .
+    & $py manage.py startapp domain
 
-Linux • локальная тренировка
+Linux / локальная тренировка
     python3 -m venv "$HOME/rkis-env"
     source "$HOME/rkis-env/bin/activate"
     python -m pip install "Django>=5.2,<5.3"
-    python build_project.py
+    python -m django startproject config .
+    python manage.py startapp domain
 
-Скрипт создаёт новую папку проекта рядом с build_project.py, проверяет
-файлы и создаёт таблицы SQLite. Открой эту папку в PyCharm как проект.
-В конце каждого раздела есть точная команда cd, команда для создания
-администратора и команда запуска. Само окружение находится вне проекта.
+Django создаст стандартные файлы и manage.py. Код выбранного задания
+вставь вручную по путям ниже. Папки для HTML-шаблона создай в PyCharm.
 
-Если файл сохранился как build_project.py.txt, в Блокноте выбери
-«Сохранить как» → тип «Все файлы» → имя build_project.py.
+02. ЗАПУСТИ ПОСЛЕ ВСТАВКИ КОДА
 
-ЭКЗАМЕНАЦИОННЫЙ LINUX-СЕРВЕР
-1. В Moodle открой «сервер», войди в панель, выбери модуль и Django.
-2. Дождись готовности контейнера. Используй команды из своей панели: третья
-   монтирует папку для редактора, первая подключает терминал к контейнеру.
-3. Проверь, что терминал открыт в папке проекта: pwd, затем ls -la.
-   В папке с manage.py запусти python3 -m django --version и
-   python3 manage.py check. Если панель даёт другой Python, используй его.
-4. Если проект уже выдан, сохрани его настройки запуска. Применяй миграции
-   и запускай сайт на адресе и порте из инструкции панели.
-   Пример только для контейнера, в котором панель просит порт 8000:
-       python3 manage.py runserver 0.0.0.0:8000
-   Для просмотра из браузера используй ссылку сайта из панели.
-5. Если снаружи 503, проверь вывод команды запуска и порт внутри контейнера:
-       curl -I http://127.0.0.1:8000/
-   Если сервер отвечает внутри, сравни порт с указанным в панели. Если внутри
-   тоже ошибка, смотри первую ошибку в терминале запуска. Если импорт Django
-   красный только в PyCharm, выбери тот интерпретатор, которым запускаешь проект.
+В терминале, в папке с manage.py, выполни команды. Создание администратора
+нужно один раз на базу. При повторном запуске достаточно runserver.
 
-Скрипты ниже рассчитаны на создание нового проекта. Если на экзамене
-уже выдан проект с manage.py, сначала создай учебный пример в соседней
-папке, затем переноси нужные файлы в выданный проект с учётом его настроек.
+Windows / PowerShell
+    $py = "$env:USERPROFILE\rkis-env\Scripts\python.exe"
+    & $py manage.py check
+    & $py manage.py makemigrations domain
+    & $py manage.py migrate
+    & $py manage.py createsuperuser
+    & $py manage.py runserver
+
+Linux
+    python manage.py check
+    python manage.py makemigrations domain
+    python manage.py migrate
+    python manage.py createsuperuser
+    python manage.py runserver
+
+Админка: http://127.0.0.1:8000/admin/. Оставь терминал открытым.
+Чтобы остановить сервер, нажми Ctrl+C.
+На экзамене используй Python, порт и ссылку из инструкции контейнера.
+Если внутри сайта сервер отвечает, а ссылка панели даёт 503, проверь,
+совпадает ли порт запущенного сервера с указанным в панели.
+
+Для специальных операций вариантов 01–10 и 12 открой второй терминал
+в папке с manage.py. Запусти консоль Django:
+
+    Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
+    Linux:   "$HOME/rkis-env/bin/python" manage.py shell
+
+В консоли выполни импорт from domain.operations import *, затем пример
+из раздела «Проверка». Для №11 отчёт доступен в браузере.
 
 ОГЛАВЛЕНИЕ
-В Блокноте отключи перенос по словам и нажми Ctrl+G, чтобы перейти по номеру
-строки. На GitHub можно открыть нужную строку, нажав на её номер.
-Строка   95 | ВАРИАНТ 01 — Органайзер | исходник стр. 1, шпаргалка стр. 12
-Строка  226 | ВАРИАНТ 02 — Лаборатория | исходник стр. 1, шпаргалка стр. 12
-Строка  342 | ВАРИАНТ 03 — Химчистка | исходник стр. 1, шпаргалка стр. 12
-Строка  465 | ВАРИАНТ 04 — Учёт нарушений ПДД | исходник стр. 1, шпаргалка стр. 13
-Строка  594 | ВАРИАНТ 05 — Картотека автомагазина | исходник стр. 1, шпаргалка стр. 13
-Строка  735 | ВАРИАНТ 06 — Учёт медицинских записей | исходник стр. 1, шпаргалка стр. 13
-Строка  870 | ВАРИАНТ 07 — Автокасса | исходник стр. 1, шпаргалка стр. 14
-Строка 1005 | ВАРИАНТ 08 — Книжный магазин | исходник стр. 1, шпаргалка стр. 14
-Строка 1156 | ВАРИАНТ 09 — Автостоянка | исходник стр. 1, шпаргалка стр. 14
-Строка 1278 | ВАРИАНТ 10 — Гостиница | исходник стр. 1, шпаргалка стр. 15
-Строка 1426 | ВАРИАНТ 11 — Детективное агентство | твой вариант | исходник стр. 1, шпаргалка стр. 15
-Строка 1635 | ВАРИАНТ 12 — Музей | исходник стр. 1, шпаргалка стр. 15
+В Блокноте отключи перенос по словам и нажми Ctrl+G, чтобы открыть
+указанную строку. На GitHub можно нажать на номер строки.
+Строка   88 | ВАРИАНТ 01 — Органайзер | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
+Строка  162 | ВАРИАНТ 02 — Лаборатория | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
+Строка  221 | ВАРИАНТ 03 — Химчистка | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
+Строка  287 | ВАРИАНТ 04 — Учёт нарушений ПДД | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
+Строка  359 | ВАРИАНТ 05 — Картотека автомагазина | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
+Строка  443 | ВАРИАНТ 06 — Учёт медицинских записей | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
+Строка  521 | ВАРИАНТ 07 — Автокасса | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
+Строка  599 | ВАРИАНТ 08 — Книжный магазин | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
+Строка  693 | ВАРИАНТ 09 — Автостоянка | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
+Строка  758 | ВАРИАНТ 10 — Гостиница | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
+Строка  849 | ВАРИАНТ 11 — Детективное агентство | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
+Строка 1009 | ВАРИАНТ 12 — Музей | «Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
 
 ВАРИАНТ 01 — Органайзер
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 12.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-01\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-01/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_01 внутри variant-01.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_01"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -157,17 +117,19 @@ class Meeting(models.Model):
 
     def __str__(self):
         return self.title
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.db.models import Q
 from django.utils import timezone
 from .models import Contact, Meeting
@@ -185,87 +147,28 @@ def schedule(day):
     return Meeting.objects.filter(starts_at__date=day).order_by("starts_at")
 
 # find_contacts("3822"), schedule(timezone.localdate())
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_01
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_01
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Создай контакт и две встречи на сегодня. По части телефона найдётся контакт,
 а schedule покажет встречи в порядке времени.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     from django.utils import timezone
     list(find_contacts("3822"))
     list(schedule(timezone.localdate()))
 
 
 ВАРИАНТ 02 — Лаборатория
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 12.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-02\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-02/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_02 внутри variant-02.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_02"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -281,17 +184,19 @@ class Employee(models.Model):
 
     def __str__(self):
         return self.name
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from .models import Employee
 
 def personnel(position="", parents_only=False):
@@ -303,85 +208,26 @@ def personnel(position="", parents_only=False):
     return result.order_by("name")
 
 # personnel("инженер", parents_only=True)
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_02
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_02
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Создай двух сотрудников с разным семейным положением. Проверь выборку
 сотрудников с детьми; для кадровиков открой записи сотрудников в админке.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     list(personnel("инженер", parents_only=True))
 
 
 ВАРИАНТ 03 — Химчистка
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 12.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 12.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-03\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-03/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_03 внутри variant-03.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_03"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -396,17 +242,19 @@ class CleaningRequest(models.Model):
 
     def __str__(self):
         return self.owner_name
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from .models import CleaningRequest
 
 def finish(request_id):
@@ -424,87 +272,28 @@ def receipt(request_id):
 
 # finish(1)
 # print(receipt(1))
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_03
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_03
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Заведи заявку, отметь выполнение и выведи квитанцию. Для печати сохрани
 через Path("receipt.txt").write_text(receipt(1), encoding="utf-8") после
 from pathlib import Path. Открой файл и нажми Ctrl+P.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     finish(1)
     print(receipt(1))
 
 
 ВАРИАНТ 04 — Учёт нарушений ПДД
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 13.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-04\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-04/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_04 внутри variant-04.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_04"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -530,17 +319,19 @@ class Violation(models.Model):
     kind = models.CharField(max_length=180)
     fine = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
     paid = models.BooleanField(default=False)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.db import transaction
 from .models import Car, Violation
 
@@ -553,88 +344,29 @@ def pay(violation_id):
         car.delete()
 
 # pay(1)
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_04
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_04
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Создай владельца, машину и два нарушения. После оплаты первого машина
 остаётся; после второго машина и её нарушения удаляются, владелец остаётся.
 Оплату проводи через pay, чтобы сработало правило удаления.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     pay(1)
     pay(2)
 
 
 ВАРИАНТ 05 — Картотека автомагазина
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 13.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-05\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-05/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_05 внутри variant-05.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_05"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -653,17 +385,19 @@ class CarRequest(models.Model):
     brand = models.CharField(max_length=180)
     min_engine = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
     notified = models.BooleanField(default=False)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.mail import send_mail
 from .models import CarRequest, Vehicle
 
@@ -693,88 +427,29 @@ def notify_requests():
 
 # request_car("Иван", "ivan@example.com", "Lada", "1.60")
 # notify_requests()
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_05
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_05
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Сделай заявку без совпадений, добавь автомобиль в админке, вызови
 notify_requests(). Учебное письмо появится в терминале; повторный вызов
 его не напечатает. Для реальной отправки нужен настроенный почтовый сервер.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     request_car("Иван", "ivan@example.com", "Lada", "1.60")
     # После добавления автомобиля в админке:
     notify_requests()
 
 
 ВАРИАНТ 06 — Учёт медицинских записей
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 13.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 13.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-06\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-06/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_06 внутри variant-06.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_06"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -803,17 +478,19 @@ class Visit(models.Model):
     doctor = models.ForeignKey(Doctor, on_delete=models.PROTECT)
     starts_at = models.DateTimeField()
     diagnosis = models.TextField()
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.utils import timezone
 from .models import Visit
 
@@ -829,87 +506,28 @@ def add_visit(patient_id, doctor_id, starts_at, diagnosis):
     )
 
 # add_visit(1, 1, timezone.now(), "Учебный диагноз")
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_06
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_06
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Создай вымышленных пациента и врача, добавь визит. Дата и время хранятся
 в starts_at, возраст вычисляется из даты рождения. Данные видит сотрудник
 с доступом к админке.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     from django.utils import timezone
     add_visit(1, 1, timezone.now(), "Учебный диагноз")
 
 
 ВАРИАНТ 07 — Автокасса
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 14.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-07\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-07/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_07 внутри variant-07.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_07"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -931,17 +549,19 @@ class TicketRequest(models.Model):
     trip = models.ForeignKey(Trip, on_delete=models.PROTECT)
     passenger = models.CharField(max_length=180)
     quantity = models.PositiveIntegerField()
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.db import transaction
 from django.db.models import F
 from .models import TicketRequest, Trip
@@ -963,89 +583,30 @@ def book(trip_id, passenger, quantity):
     return TicketRequest.objects.create(trip_id=trip_id, passenger=passenger, quantity=quantity)
 
 # book(1, "Иван", 2)
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_07
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_07
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Добавь рейс с двумя свободными местами. Найди его по маршруту и дате.
 Оформи два билета через book; свободных мест станет ноль, следующая
 попытка купить билет даст ошибку.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     from django.utils import timezone
     list(find_trips("Томск", timezone.localdate(), 2))
     book(1, "Иван", 2)
 
 
 ВАРИАНТ 08 — Книжный магазин
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 14.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-08\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-08/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_08 внутри variant-08.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_08"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -1076,17 +637,19 @@ class BookRequest(models.Model):
 class Purchase(models.Model):
     customer = models.CharField(max_length=180)
     book = models.ForeignKey(Book, on_delete=models.PROTECT)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.mail import send_mail
 from django.db import transaction
 from django.db.models import F
@@ -1114,88 +677,29 @@ def notify_readers():
 
 # request_book("Иван", "ivan@example.com", "Капитанская дочка", "Пушкин")
 # notify_readers()
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_08
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_08
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Укажи книгу, которой нет.
 Добавь экземпляры в админке, вызови notify_readers(). Повторная заявка
 при наличии создаёт покупку и уменьшает остаток.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     request_book("Иван", "ivan@example.com", "Капитанская дочка", "Пушкин")
     # После поступления книги:
     notify_readers()
 
 
 ВАРИАНТ 09 — Автостоянка
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 14.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 14.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-09\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-09/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_09 внутри variant-09.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_09"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -1212,17 +716,19 @@ class ParkingStay(models.Model):
 
     def __str__(self):
         return self.plate
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.utils import timezone
 from decimal import Decimal, ROUND_CEILING
 from .models import ParkingStay
@@ -1238,86 +744,27 @@ def balance(stay_id):
     return total, max(total - stay.paid, Decimal("0"))
 
 # balance(1)  # (начислено, долг)
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_09
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_09
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Заведи машину с въездом и выездом через 90 минут. При тарифе 100,
 скидке 20 и оплате 50 получишь 180 начислено, 130 долг. Скидка хранится
 в рублях; за неполный час начисляется как за полный.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     balance(1)
 
 
 ВАРИАНТ 10 — Гостиница
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 15.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-10\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-10/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_10 внутри variant-10.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_10"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -1345,17 +792,19 @@ class Reservation(models.Model):
     departure = models.DateField()
     party_size = models.PositiveIntegerField()
     checked_in = models.BooleanField(default=False)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.db import transaction
 from .models import Reservation, Room
 
@@ -1385,88 +834,29 @@ def check_in(reservation_id):
 # from datetime import date
 # reserve(1, 1, date(2027, 1, 2), date(2027, 1, 4), 2)
 # check_in(1)
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_10
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_10
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Добавь номер на двоих и гостя. Забронируй целый номер, затем отметь
 заселение. Пересекающиеся даты не пройдут; заезд в день выезда разрешён.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     from datetime import date
     reserve(1, 1, date(2027, 1, 2), date(2027, 1, 4), 2)
     check_in(1)
 
 
 ВАРИАНТ 11 — Детективное агентство
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 15.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-11\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-11/build_project.py
-Что открыть в PyCharm после запуска: папку detective_agency внутри variant-11.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "detective_agency"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
 LANGUAGE_CODE = "ru"
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('config/urls.py', r'''
+Файл config/urls.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.contrib import admin
 from django.urls import path
 
@@ -1476,9 +866,10 @@ urlpatterns = [
     path("", report, name="report"),
     path("admin/", admin.site.urls),
 ]
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -1513,9 +904,10 @@ class Work(models.Model):
 
     def __str__(self):
         return f"{self.title} — {self.client}"
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.contrib import admin
 
 from .models import Client, Work
@@ -1532,9 +924,10 @@ class WorkAdmin(admin.ModelAdmin):
     list_display = ("title", "client", "completed_on", "price", "paid")
     list_filter = ("completed_on",)
     search_fields = ("title", "client__name")
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/views.py', r'''
+Файл domain/views.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from decimal import Decimal
 
 from django.contrib.admin.views.decorators import staff_member_required
@@ -1557,9 +950,10 @@ def report(request):
         "received": totals["received"],
         "balance": totals["billed"] - totals["received"],
     })
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/templates/domain/report.html', r'''
+Файл domain/templates/domain/report.html — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 <!doctype html>
 <html lang="ru">
 <head>
@@ -1595,36 +989,16 @@ write_file('domain/templates/domain/report.html', r'''
   </table>
 </body>
 </html>
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd detective_agency
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd detective_agency
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-Отчёт по оплатам: http://127.0.0.1:8000/
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 1. Открой /admin/ и войди администратором.
 2. Добавь вымышленного клиента и его контакты в разделе «Клиенты».
 3. В разделе «Услуги» выбери клиента, введи название, дату оказания,
    стоимость 1000 и оплату 600. Нажми «Сохранить».
-4. Открой главную. В отчёте будет начислено 1000 ₽, оплачено 600 ₽,
-   остаток 400 ₽. Услуги с пустой датой остаются в админке до оказания.
+4. Открой главную по http://127.0.0.1:8000/. В отчёте будет начислено
+   1000 ₽, оплачено 600 ₽, остаток 400 ₽. Услуги с пустой датой
+   остаются в админке до оказания.
 
 На защите: Client хранит клиентов, Work хранит услуги. ForeignKey
 связывает услугу с клиентом. Представление report отбирает оказанные
@@ -1633,48 +1007,15 @@ Linux
 
 
 ВАРИАНТ 12 — Музей
-«Предметные области.pdf», стр. 1. Предыдущая шпаргалка, стр. 15.
+«Предметные области.pdf», стр. 1. Предыдущая шпаргалка — стр. 15.
 
-Куда вставлять код на Windows: Рабочий стол\RKIS\variant-12\build_project.py
-Куда вставлять код на Linux: ~/rkis/variant-12/build_project.py
-Что открыть в PyCharm после запуска: папку rkis_variant_12 внутри variant-12.
-
-===== НАЧАЛО КОДА =====
-from pathlib import Path
-import subprocess
-import sys
-
-
-def run(*args):
-    subprocess.run([sys.executable, *args], cwd=project, check=True)
-
-
-def write_file(name, content, append=False):
-    target = project / name
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("a" if append else "w", encoding="utf-8") as file:
-        if append:
-            file.write("\n")
-        file.write(content)
-
-
-PROJECT_FOLDER = "rkis_variant_12"
-APP_NAME = "domain"
-project = Path(__file__).resolve().parent / PROJECT_FOLDER
-if project.exists():
-    sys.exit(f"Папка {project.name} уже существует. Выбери новое имя в PROJECT_FOLDER.")
-
-# Проверяем зависимости до создания папки.
-import django
-project.mkdir()
-run("-m", "django", "startproject", "config", ".")
-run("manage.py", "startapp", APP_NAME)
-
-write_file('config/settings.py', r'''
+Файл config/settings.py — добавь код в конец существующего файла.
+----- КОПИРУЙ НИЖЕ -----
 INSTALLED_APPS += ["domain"]
-''', append=True)
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/models.py', r'''
+Файл domain/models.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.core.validators import MinValueValidator
 from django.db import models
 
@@ -1698,17 +1039,19 @@ class InventoryCheck(models.Model):
     exhibit = models.ForeignKey(Exhibit, on_delete=models.PROTECT)
     present = models.BooleanField(default=False)
     notes = models.TextField(blank=True)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/admin.py', r'''
+Файл domain/admin.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.apps import apps
 from django.contrib import admin
 
 for model in apps.get_app_config("domain").get_models():
     admin.site.register(model)
-''')
+----- КОНЕЦ БЛОКА -----
 
-write_file('domain/operations.py', r'''
+Файл domain/operations.py — вставь код целиком в файл для нового проекта.
+----- КОПИРУЙ НИЖЕ -----
 from django.db import transaction
 from .models import Exhibit, Inventory, InventoryCheck
 
@@ -1731,40 +1074,14 @@ def report(inventory_id):
 # from datetime import date
 # begin_inventory(date.today())
 # report(1)
-''')
-
-run("manage.py", "check")
-run("manage.py", "makemigrations", APP_NAME)
-run("manage.py", "migrate")
-print(f"Готово: {project}")
-===== КОНЕЦ КОДА =====
-
-ПОСЛЕ СОЗДАНИЯ ПРОЕКТА
-
-Windows • в том же PowerShell
-    cd rkis_variant_12
-    & $py manage.py createsuperuser
-    & $py manage.py runserver
-
-Linux
-    cd rkis_variant_12
-    python manage.py createsuperuser
-    python manage.py runserver
-
-Админка: http://127.0.0.1:8000/admin/
-
-Для операций из раздела «Проверка» открой второй терминал в папке с manage.py.
-Windows: & "$env:USERPROFILE\rkis-env\Scripts\python.exe" manage.py shell
-Linux:   "$HOME/rkis-env/bin/python" manage.py shell
-В открывшейся консоли Python введи: from domain.operations import *
-Затем выполни нужный пример из блока «Проверка».
+----- КОНЕЦ БЛОКА -----
 
 ПРОВЕРКА
 Внеси два экспоната. Запусти сверку и отметь найденный экземпляр через
 Inventory checks в админке. В отчёте True обозначает найденный, False —
 экземпляр, отсутствие которого ещё нужно проверить.
 
-Пример для консоли (замени ID на свои, если они отличаются)
+Команды в консоли Django. Подставь ID своих записей.
     from datetime import date
     inventory = begin_inventory(date.today())
     # Отметь найденные экспонаты в админке, затем:
